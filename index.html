@@ -768,7 +768,7 @@
               "\nHizmet: " + hizmet.value +
               "\nKişi sayısı: " + need();
             if (cleanNote()) m += "\nNot: " + cleanNote();
-            if (saved) m += "\nRandevu sisteme kaydedildi ✅";
+            if (saved) m += "\n(Randevu sisteme kaydedildi)";
             return m;
           }
           function waUrl(saved) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(message(saved)); }
