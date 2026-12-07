@@ -1,5 +1,5 @@
 /* FK Hair Studio – offline service worker */
-var VERSION = "fkhair-v1.0.3";
+var VERSION = "fkhair-v1.0.4";
 var CORE = [
   "./",
   "index.html",
@@ -38,9 +38,10 @@ self.addEventListener("fetch", function (e) {
   if (/(^|\.)supabase\.co$/i.test(url.hostname)) return; // booking API: never cached, always live
   if (req.method !== "GET") return;
   if (/\.apk$/i.test(url.pathname)) return; // never cache the APK download
+  if (/yonetim(\.html)?$/i.test(url.pathname)) return; // admin page: always live, never cached
 
   // Pages: network first, fall back to cached copy when offline.
-  if (req.mode === "navigate") {
+  if (req.mode === "navigate") { // only the main page reaches here (yonetim.html returned above)
     e.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();
