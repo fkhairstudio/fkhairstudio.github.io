@@ -1,5 +1,5 @@
 /* FK Hair Studio – offline service worker */
-var VERSION = "fkhair-v1.0.1";
+var VERSION = "fkhair-v1.0.2";
 var CORE = [
   "./",
   "index.html",
@@ -34,8 +34,9 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   var req = e.request;
-  if (req.method !== "GET") return;
   var url = new URL(req.url);
+  if (/(^|\.)supabase\.co$/i.test(url.hostname)) return; // booking API: never cached, always live
+  if (req.method !== "GET") return;
   if (/\.apk$/i.test(url.pathname)) return; // never cache the APK download
 
   // Pages: network first, fall back to cached copy when offline.
