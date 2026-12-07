@@ -2,7 +2,7 @@
 <html lang="tr" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>FK Hair Studio | Furkan Kayıran – Afyonkarahisar Berber</title>
     <meta name="description" content="FK Hair Studio – Furkan Kayıran. Afyonkarahisar Erenler'de modern saç kesimi, fade ve sakal tasarımı. Google'da 5,0 puan, 67 yorum. Pazartesi–Cumartesi 09:00–00:00. WhatsApp'tan randevu alın." />
     <meta name="theme-color" content="#0d0c0a" />
@@ -13,6 +13,21 @@
     <meta property="og:image" content="storefront-night.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230d0c0a' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23c9a45c'%3EFK%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FK Hair" />
+    <meta name="application-name" content="FK Hair Studio" />
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "", c = window.Capacitor, r = document.documentElement;
+        if (/FKHairApp/.test(ua) || (c && c.isNativePlatform && c.isNativePlatform())) r.classList.add("is-app");
+        if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) r.classList.add("is-pwa");
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,7 +45,7 @@
         "founder": { "@type": "Person", "name": "Furkan Kayıran" },
         "image": "storefront-night.jpg",
         "telephone": "+905312419109",
-        "priceRange": "₺300–500",
+        "priceRange": "₺400–600",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Erenler, 2763. Sk No:3/A",
@@ -207,6 +222,19 @@
       .x-fab svg { width: 30px; height: 30px; }
       @media (min-width: 860px) { .x-fab { display: none; } }
 
+      /* app download */
+      .x-sec--app { border-bottom: 1px solid var(--x-line); }
+      .x-app { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 860px) { .x-app { grid-template-columns: 1fr 1fr; } }
+      .x-app .x-card p { margin: 0 0 20px; }
+      .x-app .x-tag { color: var(--x-gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; margin: 0 0 10px; }
+      .x-steps { list-style: none; counter-reset: s; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+      .x-steps li { counter-increment: s; display: flex; align-items: center; gap: 12px; color: var(--x-ink); font-size: 15px; }
+      .x-steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--x-line); color: var(--x-gold); font-weight: 600; font-size: 14px; }
+      .is-app #uygulama, .is-app .x-nav-app, .is-pwa #uygulama, .is-pwa .x-nav-app { display: none !important; }
+      .x-bar { height: calc(var(--x-bar) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+      .x-fab { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
       /* reveal */
       .x-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
       .x-reveal.is-in { opacity: 1; transform: none; }
@@ -228,6 +256,7 @@
             <a href="#hizmetler">Hizmetler</a>
             <a href="#galeri">Galeri</a>
             <a href="#saatler">Saatler</a>
+            <a class="x-nav-app" href="#uygulama">Uygulama</a>
             <a href="#iletisim">İletişim</a>
           </nav>
           <a class="x-btn x-btn--sm" href="https://wa.me/905312419109?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener">Randevu Al</a>
@@ -245,7 +274,7 @@
               <a class="x-btn" href="https://wa.me/905312419109?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>WhatsApp ile Randevu Al</a>
               <a class="x-btn x-btn--ghost" href="tel:+905312419109"><svg><use href="#i-phone" /></svg>Hemen Ara</a>
             </div>
-            <p class="x-trust"><span>★ 5,0</span> Google puanı · 67 yorum · ₺300–500</p>
+            <p class="x-trust"><span>★ 5,0</span> Google puanı · 67 yorum · ₺400–600</p>
           </div>
         </section>
 
@@ -297,7 +326,7 @@
               </div>
             </div>
             <div class="x-price x-reveal">
-              <p>Fiyat aralığı <strong>₺300–500</strong>, detay için WhatsApp'tan yazın.</p>
+              <p>Fiyat aralığı <strong>₺400–600</strong>, detay için WhatsApp'tan yazın.</p>
               <a class="x-btn x-btn--sm" href="https://wa.me/905312419109?text=Merhaba%2C%20randevu%20almak%20istiyorum" target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>WhatsApp'tan Yaz</a>
             </div>
           </div>
@@ -313,7 +342,7 @@
             <div class="x-grid x-grid--4">
               <div class="x-card x-why x-reveal"><p class="x-big">5,0 ★</p><h3>Google puanı</h3><p>67 yorumun tamamı 5 yıldız.</p></div>
               <div class="x-card x-why x-reveal"><p class="x-big">Fade</p><h3>Modern fade uzmanlığı</h3><p>Skin'den taper'a temiz geçişler.</p></div>
-              <div class="x-card x-why x-reveal"><p class="x-big">₺300–500</p><h3>Fiyat / performans</h3><p>Özenli iş, makul fiyat.</p></div>
+              <div class="x-card x-why x-reveal"><p class="x-big">₺400–600</p><h3>Fiyat / performans</h3><p>Özenli iş, makul fiyat.</p></div>
               <div class="x-card x-why x-reveal"><p class="x-big">00:00</p><h3>Gece yarısına kadar</h3><p>Pazartesi–Cumartesi gece 00:00'a kadar açık.</p></div>
             </div>
           </div>
@@ -366,6 +395,33 @@
                   <tr data-day="0" class="is-closed"><th scope="row">Pazar</th><td>Kapalı</td></tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--app" id="uygulama">
+          <div class="x-wrap">
+            <div class="x-reveal">
+              <p class="x-eyebrow">Mobil Uygulama</p>
+              <h2 class="x-h2">Uygulamamızı İndirin</h2>
+              <p class="x-lead">Randevu, çalışma saatleri ve yol tarifi tek dokunuşla telefonunuzda.</p>
+            </div>
+            <div class="x-app">
+              <div class="x-card x-reveal">
+                <p class="x-tag">Android</p>
+                <h3>Android uygulaması</h3>
+                <p>APK dosyasını indirip açın. İlk kurulumda telefon "bilinmeyen kaynaklara izin ver" sorabilir.</p>
+                <a class="x-btn" href="FKHairStudio-v1.0.0.apk" download="FKHairStudio-v1.0.0.apk" type="application/vnd.android.package-archive">Android APK İndir</a>
+              </div>
+              <div class="x-card x-reveal">
+                <p class="x-tag">iPhone / iPad</p>
+                <h3>Safari'de bu sayfayı açın → Paylaş → Ana Ekrana Ekle</h3>
+                <ol class="x-steps">
+                  <li>Bu sayfayı Safari'de açın.</li>
+                  <li>Alttaki Paylaş simgesine dokunun.</li>
+                  <li>"Ana Ekrana Ekle"yi seçip "Ekle"ye dokunun.</li>
+                </ol>
+              </div>
             </div>
           </div>
         </section>
@@ -467,6 +523,11 @@
         }
         update();
         setInterval(update, 60000);
+
+        // offline support (website / iPhone home screen only, not inside the Android app)
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && !document.documentElement.classList.contains("is-app")) {
+          window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+        }
       })();
     </script>
   </body>
