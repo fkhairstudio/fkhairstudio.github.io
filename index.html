@@ -405,7 +405,7 @@
             <div class="x-reveal">
               <p class="x-eyebrow">Randevu Al</p>
               <h2 class="x-h2">Gününüzü ve saatinizi seçin.</h2>
-              <p class="x-lead">Pazartesi–Cumartesi 09:00–00:00 arası, saatlik randevu — her saat 2 kişilik. Boş yerler Furkan'ın onayladığı randevulara göre gösterilir; talebiniz kaydedilip WhatsApp mesajı olarak hazırlanır.</p>
+              <p class="x-lead">Pazartesi–Cumartesi, 09:00–21:00 arası saatlik randevu (son randevu 21:00) — her saat 2 kişilik. Boş yerler Furkan'ın onayladığı randevulara göre gösterilir; talebiniz kaydedilip WhatsApp mesajı olarak hazırlanır.</p>
             </div>
             <form class="x-rv" id="rv-form" novalidate>
               <div class="x-card">
@@ -537,7 +537,7 @@
                 <p class="x-tag">Android</p>
                 <h3>Android uygulaması</h3>
                 <p>APK dosyasını indirip açın. İlk kurulumda telefon "bilinmeyen kaynaklara izin ver" sorabilir.</p>
-                <a class="x-btn" href="FKHairStudio-v1.0.2.apk" download="FKHairStudio-v1.0.2.apk" type="application/vnd.android.package-archive">Android APK İndir</a>
+                <a class="x-btn" href="FKHairStudio-v1.0.3.apk" download="FKHairStudio-v1.0.3.apk" type="application/vnd.android.package-archive">Android APK İndir</a>
               </div>
               <div class="x-card x-reveal">
                 <p class="x-tag">iPhone / iPad</p>
@@ -678,7 +678,7 @@
               return new Date(Date.UTC(+m.year, +m.month - 1, +m.day, +m.hour % 24, +m.minute));
             } catch (e) { return new Date(d.getTime() + 3 * 3600000); } // TR = UTC+3 all year
           }
-          var SLOTS = []; for (var h = 9; h <= 23; h++) SLOTS.push(pad(h) + ":00"); // 09:00 … 23:00, hourly
+          var SLOTS = []; for (var h = 9; h <= 21; h++) SLOTS.push(pad(h) + ":00"); // 09:00 … 21:00, son randevu 21:00
           function isPast(day, hhmm, now) { // hour must start at least 30 min from now
             return Date.UTC(day.y, day.m, day.d, +hhmm.slice(0, 2), 0) < now.getTime() + 30 * 60000;
           }
@@ -688,7 +688,7 @@
 
           function buildDays() {
             var now = istNow(), out = [];
-            for (var i = 0; out.length < 7 && i < 14; i++) {
+            for (var i = 0; out.length < 6 && i < 14; i++) {
               var dt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i)), wd = dt.getUTCDay();
               if (wd === 0) continue; // Pazar kapalı
               var day = { y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate(), wd: wd, today: i === 0 };
