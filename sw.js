@@ -1,5 +1,5 @@
 /* FK Hair Studio – offline service worker */
-var VERSION = "fkhair-v1.0.5";
+var VERSION = "fkhair-v1.0.6";
 var CORE = [
   "./",
   "index.html",
