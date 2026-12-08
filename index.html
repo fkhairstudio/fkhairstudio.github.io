@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>FK Hair Studio | Furkan Kayıran – Afyonkarahisar Berber</title>
-    <meta name="description" content="FK Hair Studio – Furkan Kayıran. Afyonkarahisar Erenler'de modern saç kesimi, fade ve sakal tasarımı. Google'da 5,0 puan, 67 yorum. Pazartesi–Cumartesi 09:00–00:00. WhatsApp'tan randevu alın." />
+    <meta name="description" content="FK Hair Studio – Furkan Kayıran. Afyonkarahisar Erenler'de modern saç kesimi, fade ve sakal tasarımı. Google'da 5,0 puan, 67 yorum. Pazartesi–Cumartesi 09:00–22:00. WhatsApp'tan randevu alın." />
     <meta name="theme-color" content="#0d0c0a" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -59,7 +59,7 @@
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             "opens": "09:00",
-            "closes": "23:59"
+            "closes": "22:00"
           }
         ],
         "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "67", "bestRating": "5" },
@@ -469,7 +469,7 @@
               <div class="x-card x-why x-reveal"><p class="x-big">5,0 ★</p><h3>Google puanı</h3><p>67 yorumun tamamı 5 yıldız.</p></div>
               <div class="x-card x-why x-reveal"><p class="x-big">Fade</p><h3>Modern fade uzmanlığı</h3><p>Skin'den taper'a temiz geçişler.</p></div>
               <div class="x-card x-why x-reveal"><p class="x-big">₺400–600</p><h3>Fiyat / performans</h3><p>Özenli iş, makul fiyat.</p></div>
-              <div class="x-card x-why x-reveal"><p class="x-big">00:00</p><h3>Gece yarısına kadar</h3><p>Pazartesi–Cumartesi gece 00:00'a kadar açık.</p></div>
+              <div class="x-card x-why x-reveal"><p class="x-big">22:00</p><h3>Akşam geç saate kadar</h3><p>Pazartesi–Cumartesi 22:00'ye kadar açık.</p></div>
             </div>
           </div>
         </section>
@@ -508,16 +508,16 @@
           <div class="x-wrap">
             <div class="x-hours x-reveal">
               <p class="x-eyebrow">Çalışma Saatleri</p>
-              <h2 class="x-h2">Haftada altı gün, gece yarısına kadar.</h2>
-              <p class="x-status" id="x-status" aria-live="polite">Pazartesi–Cumartesi 09:00–00:00</p>
+              <h2 class="x-h2">Haftada altı gün, 22:00'ye kadar.</h2>
+              <p class="x-status" id="x-status" aria-live="polite">Pazartesi–Cumartesi 09:00–22:00</p>
               <table class="x-table">
                 <tbody>
-                  <tr data-day="1"><th scope="row">Pazartesi</th><td>09:00–00:00</td></tr>
-                  <tr data-day="2"><th scope="row">Salı</th><td>09:00–00:00</td></tr>
-                  <tr data-day="3"><th scope="row">Çarşamba</th><td>09:00–00:00</td></tr>
-                  <tr data-day="4"><th scope="row">Perşembe</th><td>09:00–00:00</td></tr>
-                  <tr data-day="5"><th scope="row">Cuma</th><td>09:00–00:00</td></tr>
-                  <tr data-day="6"><th scope="row">Cumartesi</th><td>09:00–00:00</td></tr>
+                  <tr data-day="1"><th scope="row">Pazartesi</th><td>09:00–22:00</td></tr>
+                  <tr data-day="2"><th scope="row">Salı</th><td>09:00–22:00</td></tr>
+                  <tr data-day="3"><th scope="row">Çarşamba</th><td>09:00–22:00</td></tr>
+                  <tr data-day="4"><th scope="row">Perşembe</th><td>09:00–22:00</td></tr>
+                  <tr data-day="5"><th scope="row">Cuma</th><td>09:00–22:00</td></tr>
+                  <tr data-day="6"><th scope="row">Cumartesi</th><td>09:00–22:00</td></tr>
                   <tr data-day="0" class="is-closed"><th scope="row">Pazar</th><td>Kapalı</td></tr>
                 </tbody>
               </table>
@@ -643,10 +643,10 @@
         function update() {
           var t = now(), badge = document.getElementById("x-status");
           document.querySelectorAll(".x-table tr").forEach(function (r) { r.classList.toggle("is-today", +r.dataset.day === t.day); });
-          var open = t.day >= 1 && t.day <= 6 && t.hour >= 9;
+          var open = t.day >= 1 && t.day <= 6 && t.hour >= 9 && t.hour < 22;
           badge.classList.toggle("is-open", open);
           badge.classList.toggle("is-closed", !open);
-          badge.textContent = open ? "Şu an açık · 00:00'a kadar" : "Şu an kapalı";
+          badge.textContent = open ? "Şu an açık · 22:00'ye kadar" : "Şu an kapalı";
         }
         update();
         setInterval(update, 60000);
